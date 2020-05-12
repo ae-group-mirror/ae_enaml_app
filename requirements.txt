@@ -1,1 +1,3 @@
-# dependencies of the enaml_app portion
+enaml
+pyqt5
+qtpy

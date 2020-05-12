@@ -7,6 +7,11 @@ import sys
 import glob
 import pytest
 
+try:
+    from enaml.application import Application as EnamlApplication
+except ImportError:
+    EnamlApplication = None
+
 
 @pytest.fixture
 def tst_app_key():
@@ -39,6 +44,17 @@ def restore_app_env(sys_argv_app_key_restore):
     with app_inst_lock:
         app_keys = list(reversed(list(_app_instances.keys())))
         for key in app_keys:
+            app_instance = _app_instances[key]
+            app_win = getattr(app_instance, 'framework_win', False)
+            if app_win:
+                app_win.close()
+            '''
+            if EnamlApplication and EnamlApplication.instance() == getattr(app_instance, 'framework_app', False):
+                try:
+                    EnamlApplication.instance().destroy()  # reset enaml singleton / set ._instance to None
+                finally:    # except NotImplementedError:
+                    EnamlApplication._instance = None
+            '''
             _unregister_app_instance(key)   # remove app from ae.core app register/dict
 
 

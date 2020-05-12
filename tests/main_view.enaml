@@ -1,0 +1,7 @@
+""" pytest stub """
+from ae.enaml_app import (
+    id_of_flow, flow_action, flow_key, enaml_rgba, replace_flow_action,
+    FlowButton, FlowPopup, ThemeButton, ThemeField, ThemeMainWindow, ThemeContainer)
+
+enamldef Main(ThemeMainWindow):
+    pass

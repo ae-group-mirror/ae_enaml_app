@@ -1,6 +1,6 @@
 """ enaml application helper functions. """
 from typing import Tuple
-from enaml.colorext import Color
+from enaml.colorext import Color    # type: ignore # pylint:disable=no-name-in-module
 
 
 def enaml_rgba(red: float, green: float, blue: float, alpha: float) -> Color:

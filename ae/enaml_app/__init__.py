@@ -50,32 +50,33 @@ the main app class instance via the
 
 """
 from functools import partial
-from typing import Callable, Optional, Tuple, Type
+from typing import Any, Callable, Optional, Tuple, Type
 
-import atom.api
+import atom.api                                                                             # type: ignore
 
-import enaml
+import enaml                                                                                # type: ignore
+# from enaml.application import Application
 
-from enaml.qt import QtCore
-from enaml.qt.qt_application import QtApplication
+from enaml.qt import QtCore                                                                 # type: ignore
+from enaml.qt.qt_application import QtApplication                                           # type: ignore
 
-from enaml.icon import IconImage, Icon
-from enaml.image import Image
-from enaml.widgets.widget import Widget
+from enaml.icon import IconImage, Icon                                                      # type: ignore
+from enaml.image import Image                                                               # type: ignore
+from enaml.widgets.widget import Widget                                                     # type: ignore
 # from enaml.widgets.popup_view import PopupView as PopupsRegister
 
-from ae.files import CachedFile, FilesRegister
+from ae.files import CachedFile, FilesRegister                                              # type: ignore
 
 # forward import most important flow methods for final app/project (id_of_flow, flow_action, flow_key not used here)
 # noinspection PyUnresolvedReferences
-from ae.gui_app import id_of_flow, flow_action, flow_key, replace_flow_action, MainAppBase
+from ae.gui_app import id_of_flow, flow_action, flow_key, replace_flow_action, MainAppBase  # type: ignore # noqa: F401
 
-from .functions import enaml_rgba, style_rgba, ae_rgba
+from .functions import enaml_rgba, style_rgba, ae_rgba                                      # noqa: F401
 
 with enaml.imports():
     # noinspection PyUnresolvedReferences
-    from .widgets import (
-        enaml_rgba,
+    # pylint:disable=import-error
+    from .widgets import (                                  # type: ignore # noqa: F401
         FlowButton, FlowPopup, FontSizeEditPopup,
         ThemeButton, ThemeContainer, ThemeField, ThemeMainWindow,
         UserPreferencesOpenPopup)
@@ -100,6 +101,24 @@ COMMAND_KEYS = {
     QtCore.Qt.Key_PageUp:       'pgup',
     QtCore.Qt.Key_PageDown:     'pgdown',
 }
+
+
+def convert_key_event_to_code(event):
+    """ converts the Qt key-press/-release event into a modifiers and key code string. """
+    mod_flag = int(event.modifiers())
+    mod_parts = list()
+    if mod_flag & QtCore.Qt.AltModifier:
+        mod_parts.append('Alt')
+    if mod_flag & QtCore.Qt.ControlModifier:
+        mod_parts.append('Ctrl')
+    if mod_flag & QtCore.Qt.MetaModifier:
+        mod_parts.append('Meta')
+    if mod_flag & QtCore.Qt.ShiftModifier:
+        mod_parts.append('Shift')
+    modifiers = "".join(mod_parts)
+
+    key_code = event.key()
+    return modifiers, COMMAND_KEYS.get(key_code) or event.text() or str(key_code)
 
 
 class FrameworkApp(QtApplication):
@@ -128,6 +147,7 @@ class EnamlMainApp(MainAppBase):
     unselected_item_ink: tuple = (0.39, 0.39, 0.39, 0.18)   #: rgba color tuple for list items (unselected)
 
     _original_key_press_handler: Optional[Callable] = None
+    _original_key_release_handler: Optional[Callable] = None
     _original_win_resize_handler: Optional[Callable] = None
 
     # implementation of abstract method
@@ -137,12 +157,19 @@ class EnamlMainApp(MainAppBase):
         """ initialize framework app instance and root window/layout, return GUI event loop start/stop methods. """
         self.call_method('on_app_init')
 
+        # tried to fix pytest problem: re-use Application._instance instead of resetting it:
+        # try:
+        #     self.framework_app = framework_app_class()
+        # except RuntimeError:
+        #     self.framework_app = Application.instance()
+        #     print(f"EnamlMainApp.init_app: re-using app instance {self.framework_app}")
         self.framework_app = framework_app_class()
         self._update_observable_app_states(self.retrieve_app_states())  # copy app states to duplicate ae_state_* attr
 
         with enaml.imports():
+            # pylint:disable=import-error,import-outside-toplevel
             # noinspection PyUnresolvedReferences
-            from main_view import Main
+            from main_view import Main              # type: ignore
 
         self.framework_win = Main(
             app=self.framework_app, main_app=self,
@@ -155,10 +182,8 @@ class EnamlMainApp(MainAppBase):
 
         def _event_loop_start():
             """ start event loop and ensure on_app_run event is firing when event loop is started (setting focus). """
-            QtCore.QTimer().singleShot(0, partial(self.call_method, 'on_app_run'))
+            QtCore.QTimer().singleShot(0, partial(self.call_method, 'on_app_run'))  # pylint:disable=no-member
             self.framework_app.start()
-
-        self.call_method('on_app_start')
 
         return _event_loop_start, self.framework_app.stop    # enaml event loop start and stop methods
 
@@ -198,33 +223,26 @@ class EnamlMainApp(MainAppBase):
             return f"focused_widget:empty toolTip; widget={widget}"
         return tip
 
-    def key_press_from_enaml(self, event):
+    def key_press_from_enaml(self, event) -> bool:
         """ convert/normalize enaml/Qt key press/down event and pass it to MainAppBase key press dispatcher. """
-        mod_flag = int(event.modifiers())
-        mod_parts = list()
-        if mod_flag & QtCore.Qt.AltModifier:
-            mod_parts.append('Alt')
-        if mod_flag & QtCore.Qt.ControlModifier:
-            mod_parts.append('Ctrl')
-        if mod_flag & QtCore.Qt.MetaModifier:
-            mod_parts.append('Meta')
-        if mod_flag & QtCore.Qt.ShiftModifier:
-            mod_parts.append('Shift')
-        modifiers = "".join(mod_parts)
-
-        key_code = event.key()
-        key = COMMAND_KEYS.get(key_code) or event.text() or str(key_code)
-
+        modifiers, key = convert_key_event_to_code(event)
         self.dpo(f"EnamlMainApp.key_press_from_enaml '{modifiers}_{key}'")
         if not self.key_press_from_framework(modifiers, key):
-            self._original_key_press_handler(event)
+            return self._original_key_press_handler(event)      # type: ignore
+        return True
+
+    def key_release_from_enaml(self, event) -> bool:
+        """ convert/normalize enaml/Qt key release/up event and pass it to MainAppBase key release dispatcher. """
+        modifiers, key = convert_key_event_to_code(event)
+        self.dpo(f"EnamlMainApp.key_release_from_enaml '{modifiers}_{key}'")
+        return self.call_method('on_key_release', key)
 
     def load_images(self):
         """ overwrite un-cached image file register to use cached image files instead. """
         def load_icon(icon_file: CachedFile) -> Icon:
             """ load image file as icon object into file cache object. """
-            with open(icon_file.path, 'rb') as fp:
-                data = fp.read()
+            with open(icon_file.path, 'rb') as open_fp:
+                data = open_fp.read()
             img = Image(data=data)
             ico = IconImage(image=img)
             return Icon(images=[ico])
@@ -235,7 +253,7 @@ class EnamlMainApp(MainAppBase):
         """ set focus to the widget referenced by the current flow id. """
         liw = self.widget_by_flow_id(self.flow_id)
         self.dpo(f"EnamlMainApp.on_flow_widget_focused() '{self.flow_id}'"
-                 f" {liw} hasFocus={getattr(liw, 'has_focus')() if liw else ''}")
+                 f" {liw} hasFocus={liw.has_focus() if hasattr(liw, 'has_focus') else ''}")
         if liw and not liw.has_focus():
             self.focus_widget(liw)
 
@@ -245,20 +263,27 @@ class EnamlMainApp(MainAppBase):
         file = self.find_sound(sound_name)
         if file:
             try:
-                from PyQt5.QtMultimedia import QSoundEffect
+                # pylint:disable=no-name-in-module,import-outside-toplevel
+                from PyQt5.QtMultimedia import QSoundEffect  # type: ignore
                 from PyQt5.QtCore import QUrl
+                # pylint:enable=no-name-in-module,import-outside-toplevel
 
                 sound_obj = QSoundEffect()
                 sound_obj.setSource(QUrl.fromLocalFile(file.path))
                 sound_obj.setVolume(
                     file.properties.get('volume', 1.0) * self.framework_app.ae_state_sound_volume)
                 sound_obj.play()
-            except Exception as ex:
+            except Exception as ex:     # pylint:disable=broad-except
                 self.po(f"   *  EnamlMainApp.play_sound({sound_name}) exception {ex}")
         else:
             self.dpo(f"EnamlMainApp.play_sound({sound_name}) not found")
 
-    def show_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
+    def run_app(self):
+        """ start the now fully configured application. """
+        self.call_method('on_app_start')
+        super().run_app()
+
+    def show_popup(self, popup_class: Type, **popup_kwargs) -> Any:
         """ open Popup and set focus to the first widget.
 
         :param popup_class:     class of the Popup widget/window.
@@ -290,11 +315,15 @@ class EnamlMainApp(MainAppBase):
 
         assert not self._original_key_press_handler, "win_activated has to be called only once at window open"
         self._original_key_press_handler = qt_window.keyPressEvent
-        qt_window.keyPressEvent = lambda event: self.key_press_from_enaml(event)
+        qt_window.keyPressEvent = self.key_press_from_enaml
+
+        assert not self._original_key_release_handler, "win_activated has to be called only once at window open"
+        self._original_key_release_handler = qt_window.keyPressEvent
+        qt_window.keyPressEvent = self.key_release_from_enaml
 
         assert not self._original_win_resize_handler, "win_activated has to be called only once at window open"
         self._original_win_resize_handler = qt_window.resizeEvent
-        qt_window.resizeEvent = lambda event: self.win_resize_from_enaml(event)
+        qt_window.resizeEvent = self.win_resize_from_enaml
 
     def win_closed(self, changed: dict):
         """ callback fired on close of Main window for to save/restore framework_win.geometry on app exit/start.
@@ -310,6 +339,7 @@ class EnamlMainApp(MainAppBase):
         qt_window = self.framework_win.proxy.widget
         qt_window.resizeEvent = self._original_win_resize_handler
         qt_window.keyPressEvent = self._original_key_press_handler
+        qt_window.keyReleaseEvent = self._original_key_release_handler
 
         geo = self.framework_win.geometry()
         self.win_pos_size_change(geo.x, geo.y, geo.width, geo.height)

@@ -1,13 +1,19 @@
 <component name="ProjectDictionaryState">
   <dictionary name="andi">
     <words>
+      <w>conftest</w>
       <w>enaml</w>
       <w>focusable</w>
       <w>lisz</w>
       <w>pgdown</w>
       <w>pgup</w>
+      <w>pylint</w>
+      <w>pytest</w>
       <w>qapp</w>
       <w>rgba</w>
+      <w>rmtree</w>
+      <w>shutil</w>
+      <w>toplevel</w>
     </words>
   </dictionary>
 </component>
