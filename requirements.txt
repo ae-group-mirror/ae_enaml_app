@@ -1,3 +1,4 @@
 enaml
 pyqt5
 qtpy
+ae_gui_app

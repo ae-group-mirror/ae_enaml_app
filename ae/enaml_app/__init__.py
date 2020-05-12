@@ -264,8 +264,8 @@ class EnamlMainApp(MainAppBase):
         if file:
             try:
                 # pylint:disable=no-name-in-module,import-outside-toplevel
-                from PyQt5.QtMultimedia import QSoundEffect  # type: ignore
-                from PyQt5.QtCore import QUrl
+                from PyQt5.QtMultimedia import QSoundEffect     # type: ignore
+                from PyQt5.QtCore import QUrl                   # type: ignore
                 # pylint:enable=no-name-in-module,import-outside-toplevel
 
                 sound_obj = QSoundEffect()
