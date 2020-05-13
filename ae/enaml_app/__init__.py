@@ -49,7 +49,6 @@ the main app class instance via the
 :attr:`~EnamlMainApp.framework_app` attribute.
 
 """
-from functools import partial
 from typing import Any, Callable, Optional, Tuple, Type
 
 import atom.api                                                                             # type: ignore
@@ -82,7 +81,7 @@ with enaml.imports():
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.1'
+__version__ = '0.0.2'
 
 
 COMMAND_KEYS = {
@@ -155,7 +154,6 @@ class EnamlMainApp(MainAppBase):
     def init_app(self, framework_app_class: Type[FrameworkApp] = FrameworkApp
                  ) -> Tuple[Optional[Callable], Optional[Callable]]:
         """ initialize framework app instance and root window/layout, return GUI event loop start/stop methods. """
-        self.call_method('on_app_init')
 
         # tried to fix pytest problem: re-use Application._instance instead of resetting it:
         # try:
@@ -182,7 +180,7 @@ class EnamlMainApp(MainAppBase):
 
         def _event_loop_start():
             """ start event loop and ensure on_app_run event is firing when event loop is started (setting focus). """
-            QtCore.QTimer().singleShot(0, partial(self.call_method, 'on_app_run'))  # pylint:disable=no-member
+            # QtCore.QTimer().singleShot(0, partial(self.call_method, 'on_enaml_app_start'))  # pylint:disable=no-member
             self.framework_app.start()
 
         return _event_loop_start, self.framework_app.stop    # enaml event loop start and stop methods
@@ -278,11 +276,6 @@ class EnamlMainApp(MainAppBase):
         else:
             self.dpo(f"EnamlMainApp.play_sound({sound_name}) not found")
 
-    def run_app(self):
-        """ start the now fully configured application. """
-        self.call_method('on_app_start')
-        super().run_app()
-
     def show_popup(self, popup_class: Type, **popup_kwargs) -> Any:
         """ open Popup and set focus to the first widget.
 
@@ -345,7 +338,7 @@ class EnamlMainApp(MainAppBase):
         self.win_pos_size_change(geo.x, geo.y, geo.width, geo.height)
 
         self.save_app_states()
-        self.call_method('on_app_stop')
+        self.call_method('on_enaml_app_stop')
 
     def win_resize_from_enaml(self, event):
         """ convert/normalize enaml/Qt key press/down event and pass it to MainAppBase key press dispatcher. """
