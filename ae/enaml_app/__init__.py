@@ -20,7 +20,7 @@ main application class for GUIApp-conform Enaml app
 
 The classes :class:`FrameworkApp` and :class:`EnamlMainApp`
 of this ae portion are bundling and adding useful
-attributes and methods for your application and are easily
+attributes and methods for your application and are
 extendable by creating a sub class.
 
 The class :class:`EnamlMainApp` is implementing a main app
@@ -31,7 +31,7 @@ to create a Python application based on the
 :class:`EnamlMainApp` is based on the following classes:
 
 * the abstract base class :class:`~ae.gui_app.MainAppBase`
-  which adds the concepts of :ref:`application status`
+  which is providing :ref:`application status`
   (including :ref:`app-state-variables` and :ref:`app-state-constants`),
   :ref:`application flow` and :ref:`application events`.
 * the class :class:`~ae.console.ConsoleApp` is adding
@@ -49,7 +49,7 @@ the main app class instance via the
 :attr:`~EnamlMainApp.framework_app` attribute.
 
 """
-from typing import Any, Callable, Optional, Tuple, Type
+from typing import Callable, Optional, Tuple, Type
 
 import atom.api                                                                             # type: ignore
 
@@ -81,7 +81,7 @@ with enaml.imports():
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.2'
+__version__ = '0.0.3'
 
 
 COMMAND_KEYS = {
@@ -102,7 +102,7 @@ COMMAND_KEYS = {
 }
 
 
-def convert_key_event_to_code(event):
+def convert_key_event_to_code(event) -> Tuple[str, str]:
     """ converts the Qt key-press/-release event into a modifiers and key code string. """
     mod_flag = int(event.modifiers())
     mod_parts = list()
@@ -202,7 +202,7 @@ class EnamlMainApp(MainAppBase):
         self.dpo(f"EnamlMainApp.focus_widget change focus from {self.focused_widget()} to {widget}")
         widget.set_focus()
 
-    def focused_widget(self):
+    def focused_widget(self) -> str:
         """ enaml/qt focus debug helper method determining tool tip of the current qt widget with focus
 
         :return: tool tip string of current focus or app window status.
@@ -221,19 +221,18 @@ class EnamlMainApp(MainAppBase):
             return f"focused_widget:empty toolTip; widget={widget}"
         return tip
 
-    def key_press_from_enaml(self, event) -> bool:
+    def key_press_from_enaml(self, event):
         """ convert/normalize enaml/Qt key press/down event and pass it to MainAppBase key press dispatcher. """
         modifiers, key = convert_key_event_to_code(event)
         self.dpo(f"EnamlMainApp.key_press_from_enaml '{modifiers}_{key}'")
         if not self.key_press_from_framework(modifiers, key):
-            return self._original_key_press_handler(event)      # type: ignore
-        return True
+            self._original_key_press_handler(event)      # type: ignore
 
-    def key_release_from_enaml(self, event) -> bool:
+    def key_release_from_enaml(self, event):
         """ convert/normalize enaml/Qt key release/up event and pass it to MainAppBase key release dispatcher. """
         modifiers, key = convert_key_event_to_code(event)
         self.dpo(f"EnamlMainApp.key_release_from_enaml '{modifiers}_{key}'")
-        return self.call_method('on_key_release', key)
+        self.call_method('on_key_release', key)
 
     def load_images(self):
         """ overwrite un-cached image file register to use cached image files instead. """
@@ -276,11 +275,12 @@ class EnamlMainApp(MainAppBase):
         else:
             self.dpo(f"EnamlMainApp.play_sound({sound_name}) not found")
 
-    def show_popup(self, popup_class: Type, **popup_kwargs) -> Any:
+    def show_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
         """ open Popup and set focus to the first widget.
 
         :param popup_class:     class of the Popup widget/window.
         :param popup_kwargs:    args for to instantiate and show/open the popup.
+        :return:                instance of the popup widget.
         """
         if 'parent' not in popup_kwargs:
             popup_kwargs['parent'] = self.framework_win
@@ -311,8 +311,8 @@ class EnamlMainApp(MainAppBase):
         qt_window.keyPressEvent = self.key_press_from_enaml
 
         assert not self._original_key_release_handler, "win_activated has to be called only once at window open"
-        self._original_key_release_handler = qt_window.keyPressEvent
-        qt_window.keyPressEvent = self.key_release_from_enaml
+        self._original_key_release_handler = qt_window.keyReleaseEvent
+        qt_window.keyReleaseEvent = self.key_release_from_enaml
 
         assert not self._original_win_resize_handler, "win_activated has to be called only once at window open"
         self._original_win_resize_handler = qt_window.resizeEvent
