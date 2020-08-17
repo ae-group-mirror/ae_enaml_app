@@ -81,7 +81,7 @@ with enaml.imports():
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.3'
+__version__ = '0.0.4'
 
 
 COMMAND_KEYS = {
@@ -244,7 +244,7 @@ class EnamlMainApp(MainAppBase):
             ico = IconImage(image=img)
             return Icon(images=[ico])
 
-        self.image_files = FilesRegister('img', file_class=CachedFile, object_loader=load_icon)
+        self.image_files = FilesRegister('img/**', file_class=CachedFile, object_loader=load_icon)
 
     def on_flow_widget_focused(self):
         """ set focus to the widget referenced by the current flow id. """
