@@ -26,7 +26,7 @@ extendable by creating a sub class.
 The class :class:`EnamlMainApp` is implementing a main app
 class that is reducing the amount of code needed for
 to create a Python application based on the
-:ref:`enaml framework <https://enaml.readthedocs.io/en/latest/>`.
+`enaml framework <https://enaml.readthedocs.io/en/latest/>`_.
 
 :class:`EnamlMainApp` is based on the following classes:
 
@@ -42,11 +42,12 @@ to create a Python application based on the
 
 
 The main app class :class:`EnamlMainApp` is also encapsulating the
-:class:`Enaml app class for the 'Qt` widget set <enaml.QtApplication>`
+enaml app class for the Qt widget set (<enaml.QtApplication>)
 within the :class:`FrameworkApp` class.
+
 An instance of the Enaml app class can be directly accessed from
 the main app class instance via the
-:attr:`~EnamlMainApp.framework_app` attribute.
+:attr:`~ae.gui_app.MainAppBase.framework_app` attribute.
 
 """
 from typing import Callable, Optional, Tuple, Type
@@ -81,7 +82,7 @@ with enaml.imports():
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.4'
+__version__ = '0.0.5'
 
 
 COMMAND_KEYS = {
