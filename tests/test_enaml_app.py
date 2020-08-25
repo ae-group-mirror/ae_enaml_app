@@ -4,10 +4,14 @@ import pytest
 # import shutil
 
 from enaml.qt import QtCore
+from ae.enaml_app import EnamlMainApp
+from ae.enaml_app.functions import ae_rgba
 
 
 def test_workaround_to_pass_gitlab_ci():
     assert QtCore
+    assert EnamlMainApp
+    assert ae_rgba
 
 
 ''' qt is a real pain - now after loosing the fight against the QApplication instance re-creation

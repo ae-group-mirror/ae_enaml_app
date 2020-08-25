@@ -71,7 +71,7 @@ from ae.files import CachedFile, FilesRegister                                  
 # noinspection PyUnresolvedReferences
 from ae.gui_app import id_of_flow, flow_action, flow_key, replace_flow_action, MainAppBase  # type: ignore # noqa: F401
 
-from .functions import enaml_rgba, style_rgba, ae_rgba                                      # noqa: F401
+from .functions import ae_rgba, enaml_rgba, style_rgba                                      # noqa: F401
 
 with enaml.imports():
     # noinspection PyUnresolvedReferences
@@ -82,7 +82,7 @@ with enaml.imports():
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.6'
+__version__ = '0.0.7'
 
 
 COMMAND_KEYS = {

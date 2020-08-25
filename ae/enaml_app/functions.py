@@ -3,6 +3,15 @@ from typing import Tuple
 from enaml.colorext import Color    # type: ignore # pylint:disable=no-name-in-module
 
 
+def ae_rgba(color: Color) -> Tuple[float, float, float, float]:
+    """ convert enaml Color instance into ae color format.
+
+    :param color:   enaml Color instance.
+    :return:        rgba tuple with 4 float values (0.0 ... 1.0).
+    """
+    return color.red / 255.0, color.green / 255.0, color.blue / 255.0, color.alpha / 255.0
+
+
 def enaml_rgba(red: float, green: float, blue: float, alpha: float) -> Color:
     """ convert ae color rgba floats into enaml compatible rgba integers.
 
@@ -25,12 +34,3 @@ def style_rgba(red: float, green: float, blue: float, alpha: float) -> str:
     :return:        rgba enaml Color instance (0 ... 255).
     """
     return f"rgba({int(red * 255), int(green * 255)}, {int(blue * 255)}, {int(alpha * 100)}%)"
-
-
-def ae_rgba(color: Color) -> Tuple[float, float, float, float]:
-    """ convert enaml Color instance into ae color format.
-
-    :param color:   enaml Color instance.
-    :return:        rgba tuple with 4 float values (0.0 ... 1.0).
-    """
-    return color.red / 255.0, color.green / 255.0, color.blue / 255.0, color.alpha / 255.0
