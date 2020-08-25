@@ -298,7 +298,7 @@ class EnamlMainApp(MainAppBase):
         if dialog.selected_color:
             self.change_app_state(color_name, ae_rgba(dialog.selected_color))
 
-    def win_activated(self, main_window):  #ThemeMainWindow):
+    def win_activated(self, main_window):  # ThemeMainWindow):
         """ main window activated event handler, called only once on app startup via widgets.enaml/ThemeMainWindow.
 
         :param main_window:
