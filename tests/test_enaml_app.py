@@ -16,16 +16,19 @@ if lib_gl1_mesa_glx_on_gitlab_ci:
     # this import triggers import of ae.enaml_app.__init__ module (resulting in the same libGL import error)
     from ae.enaml_app.functions import ae_rgba as direct_ae_rgba
 
-with pytest.raises(ImportError):    # ImportError: attempted relative import with no known parent package
+    # this import also triggers import of ae.enaml_app.__init__ module (resulting in the same libGL import error)
     with enaml.imports():
         # noinspection PyUnresolvedReferences
         # pylint:disable=import-error
-        from ...widgets import ThemeContainer as RelativeContainer, ThemeMainWindow as RelativeWindow
+        from ae.enaml_app.widgets import ThemeContainer as DirectContainer, ThemeMainWindow as DirectWindow
 
-with enaml.imports():
-    # noinspection PyUnresolvedReferences
-    # pylint:disable=import-error
-    from ae.enaml_app.widgets import ThemeContainer as DirectContainer, ThemeMainWindow as DirectWindow
+
+def test_failing_widgets_relative_import():
+    with pytest.raises(ImportError):    # ImportError: attempted relative import with no known parent package
+        with enaml.imports():
+            # noinspection PyUnresolvedReferences
+            # pylint:disable=import-error
+            from ...widgets import ThemeContainer as RelativeContainer, ThemeMainWindow as RelativeWindow
 
 
 def test_workaround_to_pass_gitlab_ci():
@@ -34,10 +37,10 @@ def test_workaround_to_pass_gitlab_ci():
         assert EnamlMainApp
         assert ae_rgba
         assert direct_ae_rgba
+        assert DirectContainer
+        assert DirectWindow
     # assert RelativeContainer
     # assert RelativeWindow
-    assert DirectContainer
-    assert DirectWindow
 
 
 ''' qt is a real pain - now after loosing the fight against the QApplication instance re-creation
