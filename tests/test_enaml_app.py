@@ -13,7 +13,8 @@ if lib_gl1_mesa_glx_on_gitlab_ci:
     # workaround would be to run `sudo apt install libgl1-mesa-glx` on gitlab server
     from ae.enaml_app import ae_rgba, EnamlMainApp
 
-from ae.enaml_app.functions import ae_rgba as direct_ae_rgba
+    # this import triggers import of ae.enaml_app.__init__ module (resulting in the same libGL import error)
+    from ae.enaml_app.functions import ae_rgba as direct_ae_rgba
 
 with pytest.raises(ImportError):    # ImportError: attempted relative import with no known parent package
     with enaml.imports():
@@ -32,7 +33,7 @@ def test_workaround_to_pass_gitlab_ci():
     if lib_gl1_mesa_glx_on_gitlab_ci:
         assert EnamlMainApp
         assert ae_rgba
-    assert direct_ae_rgba
+        assert direct_ae_rgba
     # assert RelativeContainer
     # assert RelativeWindow
     assert DirectContainer
