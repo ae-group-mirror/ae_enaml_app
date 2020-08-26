@@ -73,16 +73,17 @@ from ae.gui_app import id_of_flow, flow_action, flow_key, replace_flow_action, M
 
 from .functions import ae_rgba, enaml_rgba, style_rgba                          # noqa: F401
 
+# the relative import `from .widgets import ...` fails with: ModuleNotFoundError: No module named 'ae.enaml_app.widgets'
 with enaml.imports():
     # noinspection PyUnresolvedReferences
     # pylint:disable=import-error
-    from .widgets import (                                                      # type: ignore # noqa: F401
+    from ae.enaml_app.widgets import (                                                      # type: ignore # noqa: F401
         FlowButton, FlowPopup, FontSizeEditPopup,
         ThemeButton, ThemeContainer, ThemeField, ThemeMainWindow,
         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.11'
+__version__ = '0.0.12'
 
 
 COMMAND_KEYS = {
