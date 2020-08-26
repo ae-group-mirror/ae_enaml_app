@@ -7,6 +7,7 @@
       <w>enaml</w>
       <w>focusable</w>
       <w>functools</w>
+      <w>libgl</w>
       <w>lisz</w>
       <w>mypy</w>
       <w>pgdown</w>
