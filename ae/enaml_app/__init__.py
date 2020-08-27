@@ -84,7 +84,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesOpenPopup)
 
 
-__version__ = '0.0.13'
+__version__ = '0.1.13'
 
 
 COMMAND_KEYS = {

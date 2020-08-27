@@ -65,8 +65,8 @@ More info on the features and usage of this portion are available at
 [ReadTheDocs](https://ae.readthedocs.io/en/latest/_autosummary/ae.enaml_app.html#module-ae.enaml_app
 "ae_enaml_app documentation").
 
-<!-- Common files version 0.0.48 deployed  version 0.0.1 (with 0.0.48)
+<!-- Common files version 0.0.60 deployed version 0.1.13 (with 0.0.60)
      to https://gitlab.com/ae-group as ae_enaml_app sub-package as well as
      to https://ae-group.gitlab.io with CI check results as well as
-     to https://pypi.org/project as ae-enaml-app package.
+     to https://pypi.org/project/ae-enaml-app as namespace portion ae-enaml-app.
 -->
