@@ -84,7 +84,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesOpenPopup)
 
 
-__version__ = '0.1.13'
+__version__ = '0.1.14'
 
 
 COMMAND_KEYS = {
@@ -125,17 +125,17 @@ def convert_key_event_to_code(event) -> Tuple[str, str]:
 
 class FrameworkApp(QtApplication):
     """ enaml framework application class with atom member/attribute support. """
-    ae_state_flow_id = atom.api.Str()
-    ae_state_flow_path = atom.api.ContainerList()
-    ae_state_font_size = atom.api.Float()
-    ae_state_light_theme = atom.api.Bool()
-    ae_state_sound_volume = atom.api.Float()
-    ae_state_win_rectangle = atom.api.Tuple()
+    app_state_flow_id = atom.api.Str()
+    app_state_flow_path = atom.api.ContainerList()
+    app_state_font_size = atom.api.Float()
+    app_state_light_theme = atom.api.Bool()
+    app_state_sound_volume = atom.api.Float()
+    app_state_win_rectangle = atom.api.Tuple()
 
-    ae_state_flow_id_ink = atom.api.Tuple()
-    ae_state_flow_path_ink = atom.api.Tuple()
-    ae_state_selected_item_ink = atom.api.Tuple()
-    ae_state_unselected_item_ink = atom.api.Tuple()
+    app_state_flow_id_ink = atom.api.Tuple()
+    app_state_flow_path_ink = atom.api.Tuple()
+    app_state_selected_item_ink = atom.api.Tuple()
+    app_state_unselected_item_ink = atom.api.Tuple()
 
     # shortcut attributes (indirectly saved as app states)
     landscape = atom.api.Bool()         # saved via win_rectangle app state
@@ -165,7 +165,7 @@ class EnamlMainApp(MainAppBase):
         #     self.framework_app = Application.instance()
         #     print(f"EnamlMainApp.init_app: re-using app instance {self.framework_app}")
         self.framework_app = framework_app_class()
-        self._update_observable_app_states(self.retrieve_app_states())  # copy app states to duplicate ae_state_* attr
+        self._update_observable_app_states(self.retrieve_app_states())  # copy app states to duplicate app_state_* attr
 
         with enaml.imports():
             # pylint:disable=import-error,import-outside-toplevel
@@ -271,7 +271,7 @@ class EnamlMainApp(MainAppBase):
                 sound_obj = QSoundEffect()
                 sound_obj.setSource(QUrl.fromLocalFile(file.path))
                 sound_obj.setVolume(
-                    file.properties.get('volume', 1.0) * self.framework_app.ae_state_sound_volume)
+                    file.properties.get('volume', 1.0) * self.framework_app.app_state_sound_volume)
                 sound_obj.play()
             except Exception as ex:     # pylint:disable=broad-except
                 self.po(f"   *  EnamlMainApp.play_sound({sound_name}) exception {ex}")
