@@ -84,7 +84,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesOpenPopup)
 
 
-__version__ = '0.1.14'
+__version__ = '0.1.15'
 
 
 COMMAND_KEYS = {
@@ -165,21 +165,16 @@ class EnamlMainApp(MainAppBase):
         #     self.framework_app = Application.instance()
         #     print(f"EnamlMainApp.init_app: re-using app instance {self.framework_app}")
         self.framework_app = framework_app_class()
-        self._update_observable_app_states(self.retrieve_app_states())  # copy app states to duplicate app_state_* attr
 
         with enaml.imports():
             # pylint:disable=import-error,import-outside-toplevel
             # noinspection PyUnresolvedReferences
             from main_view import Main              # type: ignore
 
-        self.framework_win = Main(
-            app=self.framework_app, main_app=self,
-            initial_position=self.win_rectangle[:2], initial_size=self.win_rectangle[2:])
+        self.framework_win = Main(app=self.framework_app, main_app=self)
         self.framework_win.title = self.app_title
 
         self.framework_win.observe('closed', self.win_closed)
-
-        self.framework_win.show()
 
         def _event_loop_start():
             """ start event loop and ensure on_app_run event is firing when event loop is started (setting focus). """
@@ -248,6 +243,13 @@ class EnamlMainApp(MainAppBase):
             return Icon(images=[ico])
 
         self.image_files = FilesRegister('img/**', file_class=CachedFile, object_loader=load_icon)
+
+    def on_app_start(self):
+        """ start app event handler. """
+        super().on_app_start()      # call on_app_start from lisz_app_data
+        self.framework_win.initial_position = self.win_rectangle[:2]
+        self.framework_win.initial_size = self.win_rectangle[2:]
+        self.framework_win.show()
 
     def on_flow_widget_focused(self):
         """ set focus to the widget referenced by the current flow id. """

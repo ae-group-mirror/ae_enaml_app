@@ -7,10 +7,11 @@ from enaml.layout.api import hbox
 from enaml.widgets.api import ColorDialog, Container, Field, MainWindow, PushButton, Slider
 from enaml.widgets.popup_view import PopupView
 
+from ae.base import NAME_PARTS_SEP
 from ae.gui_app import (
     MIN_FONT_SIZE, MAX_FONT_SIZE,
     THEME_DARK_BACKGROUND_COLOR, THEME_DARK_FONT_COLOR, THEME_LIGHT_BACKGROUND_COLOR, THEME_LIGHT_FONT_COLOR,
-    FLOW_PARTS_SEP, FLOW_KEY_SEP,
+    FLOW_KEY_SEP,
     id_of_flow, flow_key_split
     )
 
@@ -67,8 +68,8 @@ enamldef FlowButton(ThemeButton):
     icon << main_app.cached_icon(self.icon_name or flow_key_split(self.tap_flow_id)[0], \
                                  app.app_state_font_size, app.app_state_light_theme)
     clicked :: main_app.change_flow(self.tap_flow_id, **self.tap_kwargs)
-    tool_tip = self.tap_flow_id.replace(FLOW_PARTS_SEP, ' ').replace(FLOW_KEY_SEP, ' @: ')
-    status_tip = self.tap_flow_id.replace(FLOW_PARTS_SEP, ' ').replace(FLOW_KEY_SEP, ' @: ')
+    tool_tip = self.tap_flow_id.replace(NAME_PARTS_SEP, ' ').replace(FLOW_KEY_SEP, ' @: ')
+    status_tip = self.tap_flow_id.replace(NAME_PARTS_SEP, ' ').replace(FLOW_KEY_SEP, ' @: ')
 
 
 enamldef FlowPopup(ThemePopup):
