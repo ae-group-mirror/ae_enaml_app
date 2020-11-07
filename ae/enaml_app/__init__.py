@@ -84,7 +84,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesOpenPopup)
 
 
-__version__ = '0.1.15'
+__version__ = '0.1.16'
 
 
 COMMAND_KEYS = {
@@ -191,6 +191,10 @@ class EnamlMainApp(MainAppBase):
         if cached:
             return cached.loaded_object
         return None
+
+    def call_method_delayed(self, delay: float, method: str, *args, **kwargs) -> Any:
+        """ delay not implemented - for now redirect to direct call. """
+        self.call_method(method, *args, **kwargs)
 
     def focus_widget(self, widget: Widget):
         """ set input/keyboard focus to the passed widget.

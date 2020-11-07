@@ -75,7 +75,7 @@ enamldef FlowButton(ThemeButton):
 enamldef FlowPopup(ThemePopup):
     """ flow popup """
     attr close_kwargs: dict = dict(flow_id=id_of_flow('', '')) \
-        if main_app.flow_path_action(-2) in ('', 'enter') else dict()
+        if main_app.flow_path_action(path_index=-2) in ('', 'enter') else dict()
     closed :: main_app.change_flow(id_of_flow('close', 'flow_popup'), **self.close_kwargs)
 
 
