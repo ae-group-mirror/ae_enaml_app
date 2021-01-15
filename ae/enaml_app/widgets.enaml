@@ -93,7 +93,7 @@ enamldef FontSizeEditPopup(FlowPopup): font_size_edit_popup:
                 font = str(int(MIN_FONT_SIZE + loop.item * (MAX_FONT_SIZE - MIN_FONT_SIZE) / 5)) + 'px arial'
 
 
-enamldef UserPreferencesOpenPopup(FlowPopup): user_pref_popup:
+enamldef UserPreferencesPopup(FlowPopup): user_pref_popup:
     #parent_anchor << POSITIONS[parent_box.selected_item]
     #anchor << POSITIONS[view_box.selected_item]
     #arrow_size << sizer.value

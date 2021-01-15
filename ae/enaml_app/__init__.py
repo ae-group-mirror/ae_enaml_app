@@ -65,7 +65,7 @@ from enaml.image import Image                                                   
 from enaml.widgets.widget import Widget                                                     # type: ignore
 # from enaml.widgets.popup_view import PopupView as PopupsRegister
 
-from ae.files import CachedFile, FilesRegister                                              # type: ignore
+from ae.files import CachedFile                                                             # type: ignore
 
 # forward import most important flow methods for final app/project (id_of_flow, flow_action, flow_key not used here)
 # noinspection PyUnresolvedReferences
@@ -81,10 +81,10 @@ from .functions import ae_rgba                                                  
 #     from ae.enaml_app.widgets import (                                                    # type: ignore # noqa: F401
 #         FlowButton, FlowPopup, FontSizeEditPopup,
 #         ThemeButton, ThemeContainer, ThemeField, ThemeMainWindow,
-#         UserPreferencesOpenPopup)
+#         UserPreferencesPopup)
 
 
-__version__ = '0.1.16'
+__version__ = '0.1.17'
 
 
 COMMAND_KEYS = {
@@ -192,7 +192,7 @@ class EnamlMainApp(MainAppBase):
             return cached.loaded_object
         return None
 
-    def call_method_delayed(self, delay: float, method: str, *args, **kwargs) -> Any:
+    def call_method_delayed(self, _delay: float, method: str, *args, **kwargs) -> Any:
         """ delay not implemented - for now redirect to direct call. """
         self.call_method(method, *args, **kwargs)
 
@@ -246,7 +246,8 @@ class EnamlMainApp(MainAppBase):
             ico = IconImage(image=img)
             return Icon(images=[ico])
 
-        self.image_files = FilesRegister('img/**', file_class=CachedFile, object_loader=load_icon)
+        super().load_images()   # load from img file paths all files into :class:`~ae.files.RegisteredFile` instances
+        self.image_files.reclassify(object_loader=load_icon)    # remap into :class:`~ae.files.CachedFile` instances
 
     def on_app_start(self):
         """ start app event handler. """
