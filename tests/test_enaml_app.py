@@ -111,6 +111,7 @@ class EnamlAppTest(EnamlMainApp):
     app_state_list: list
     app_state_bool: bool
 
+    on_build_called = False
     on_init_called = False
     on_pause_called = False
     on_resume_called = False
@@ -141,6 +142,10 @@ class EnamlAppTest(EnamlMainApp):
     def on_app_start(self):
         """ called from EnamlMainApp """
         self.on_start_called = True
+
+    def on_app_build(self):
+        """ called from EnamlMainApp """
+        self.on_build_called = True
 
     def on_app_pause(self):
         """ called from EnamlMainApp """
