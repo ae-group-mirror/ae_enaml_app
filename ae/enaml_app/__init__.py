@@ -85,7 +85,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.1.18'
+__version__ = '0.1.19'
 
 
 COMMAND_KEYS = {
@@ -144,11 +144,6 @@ class FrameworkApp(QtApplication):
 
 class EnamlMainApp(MainAppBase):
     """ enaml application main base class """
-    flow_id_ink: tuple = (0.99, 0.99, 0.69, 0.69)           #: rgba color tuple for drag&drop node placeholder
-    flow_path_ink: tuple = (0.99, 0.99, 0.39, 0.48)         #: rgba color tuple for drag&drop item placeholder
-    selected_item_ink: tuple = (0.69, 1.0, 0.39, 0.18)      #: rgba color tuple for list items (selected)
-    unselected_item_ink: tuple = (0.39, 0.39, 0.39, 0.18)   #: rgba color tuple for list items (unselected)
-
     _original_key_press_handler: Optional[Callable] = None
     _original_key_release_handler: Optional[Callable] = None
     _original_win_resize_handler: Optional[Callable] = None
