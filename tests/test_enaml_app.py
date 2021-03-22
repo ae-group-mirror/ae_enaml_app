@@ -28,6 +28,7 @@ def test_failing_widgets_relative_import():
         with enaml.imports():
             # noinspection PyUnresolvedReferences
             # pylint:disable=import-error
+            # noinspection PyPackages
             from ...widgets import ThemeContainer as RelativeContainer, ThemeMainWindow as RelativeWindow
 
 
@@ -69,7 +70,7 @@ def_app_states = TST_DICT.copy()
 @pytest.fixture
 def ini_file(restore_app_env):
     """ provide test config file """
-    fn = 'tests/tst.ini'
+    fn = "tests/tst" + INI_EXT
     with open(fn, 'w') as file_handle:
         file_handle.write(f"[{APP_STATE_SECTION_NAME}]\n")
         file_handle.write("\n".join(k + " = " + repr(v) for k, v in def_app_states.items()))
