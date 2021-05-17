@@ -526,7 +526,7 @@ class TestEvents:
         app.on_light_theme_change('any', dict(light_theme=False))
         assert not app.light_theme
 
-    def test_show_popup(self, restore_app_env):
+    def test_open_popup(self, restore_app_env):
         app = EnamlAppTest()
         called = False
         passed_pa = None
@@ -547,13 +547,13 @@ class TestEvents:
                 passed_pa = parent
 
         # noinspection PyTypeChecker
-        popup = app.show_popup(PopUp, test_attr=True)
+        popup = app.open_popup(PopUp, test_attr=True)
         assert called
         assert 'test_attr' in popup.kwargs
         assert popup.kwargs['test_attr'] is True
 
         # noinspection PyTypeChecker
-        app.show_popup(PopUp, parent=popup, test_attr=True)
+        app.open_popup(PopUp, parent=popup, test_attr=True)
         assert passed_pa == popup
 
         assert hasattr(popup, 'close')

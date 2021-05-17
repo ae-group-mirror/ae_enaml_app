@@ -51,7 +51,7 @@ These framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app
 * on_app_stopped (fired after the main application window got closed)
 
 """
-from typing import Any, Callable, Optional, Tuple, Type
+from typing import Any, Callable, Optional, Tuple, Type, Union
 
 import atom.api                                                                             # type: ignore
 
@@ -85,7 +85,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.1.20'
+__version__ = '0.1.21'
 
 
 COMMAND_KEYS = {
@@ -192,9 +192,9 @@ class EnamlMainApp(MainAppBase):
             return cached.loaded_object
         return None
 
-    def call_method_delayed(self, _delay: float, method: str, *args, **kwargs) -> Any:
+    def call_method_delayed(self, _delay: float, callback: Union[Callable, str], *args, **kwargs) -> Any:
         """ delay not implemented - for now redirect to direct call. """
-        self.call_method(method, *args, **kwargs)
+        return self.call_method(callback, *args, **kwargs)
 
     def focus_widget(self, widget: Widget):
         """ set input/keyboard focus to the passed widget.
@@ -264,6 +264,22 @@ class EnamlMainApp(MainAppBase):
         if liw and not liw.has_focus():
             self.focus_widget(liw)
 
+    def open_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
+        """ open Popup and set focus to the first widget.
+
+        :param popup_class:     class of the Popup widget/window.
+        :param popup_kwargs:    args for to instantiate and show/open the popup.
+        :return:                instance of the popup widget.
+        """
+        if 'parent' not in popup_kwargs:
+            popup_kwargs['parent'] = self.framework_win
+
+        popup_instance = super().open_popup(popup_class, **popup_kwargs)
+
+        self.dpo(f"EnamlMainApp.open_popup instance={popup_instance} win_type={popup_instance.window_type}")
+        self.focus_widget(popup_instance.children[0].children[0])    # first children[0] is the container
+        return popup_instance
+
     def play_sound(self, sound_name: str):
         """ play audio/sound file. """
         self.dpo(f"EnamlMainApp.play_sound {sound_name}")
@@ -284,22 +300,6 @@ class EnamlMainApp(MainAppBase):
                 self.po(f"   *  EnamlMainApp.play_sound({sound_name}) exception {ex}")
         else:
             self.dpo(f"EnamlMainApp.play_sound({sound_name}) not found")
-
-    def show_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
-        """ open Popup and set focus to the first widget.
-
-        :param popup_class:     class of the Popup widget/window.
-        :param popup_kwargs:    args for to instantiate and show/open the popup.
-        :return:                instance of the popup widget.
-        """
-        if 'parent' not in popup_kwargs:
-            popup_kwargs['parent'] = self.framework_win
-
-        popup_instance = super().show_popup(popup_class, **popup_kwargs)
-
-        self.dpo(f"EnamlMainApp.show_popup instance={popup_instance} win_type={popup_instance.window_type}")
-        self.focus_widget(popup_instance.children[0].children[0])    # first children[0] is the container
-        return popup_instance
 
     def user_preference_color_selected(self, color_name: str, dialog):
         """ ColorDialog callback. """
