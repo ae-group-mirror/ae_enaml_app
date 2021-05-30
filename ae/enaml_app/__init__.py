@@ -51,7 +51,7 @@ These framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app
 * on_app_stopped (fired after the main application window got closed)
 
 """
-from typing import Any, Callable, Optional, Tuple, Type, Union
+from typing import Any, Callable, Dict, Optional, Tuple, Type, Union
 
 import atom.api                                                                             # type: ignore
 
@@ -70,7 +70,10 @@ from ae.files import CachedFile                                                 
 
 # forward import most important flow methods for final app/project (id_of_flow, flow_action, flow_key not used here)
 # noinspection PyUnresolvedReferences
-from ae.gui_app import id_of_flow, flow_action, flow_key, replace_flow_action, MainAppBase  # type: ignore # noqa: F401
+from ae.gui_app import (                                                                    # type: ignore # noqa: F401
+    MAX_FONT_SIZE, MIN_FONT_SIZE,
+    id_of_flow, flow_action, flow_key, register_package_images, replace_flow_action,
+    MainAppBase)
 
 from .functions import ae_rgba                                                              # noqa: F401
 
@@ -85,8 +88,10 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.1.21'
+__version__ = '0.1.22'
 
+
+register_package_images()   # register base image files of this portion
 
 COMMAND_KEYS = {
     QtCore.Qt.Key_Escape:       'escape',
@@ -139,7 +144,10 @@ class FrameworkApp(QtApplication):
     app_state_unselected_item_ink = atom.api.Tuple()
 
     # shortcut attributes (indirectly saved as app states)
-    landscape = atom.api.Bool()         # saved via win_rectangle app state
+    landscape = atom.api.Bool()                             #: saved via win_rectangle app state
+    max_font_size = atom.api.Float(default=MAX_FONT_SIZE)   #: maximum font size in pixels bound to window size
+    min_font_size = atom.api.Float(default=MIN_FONT_SIZE)   #: minimum - " -
+    mixed_back_ink = atom.api.Tuple()                       #: mixed color - used for user pref dropdown opening button
 
 
 class EnamlMainApp(MainAppBase):
@@ -263,6 +271,18 @@ class EnamlMainApp(MainAppBase):
                  f" {liw} hasFocus={liw.has_focus() if hasattr(liw, 'has_focus') else ''}")
         if liw and not liw.has_focus():
             self.focus_widget(liw)
+
+    def on_font_size_change(self, _flow_key: str, event_kwargs: Dict[str, Any]) -> bool:
+        """ font size app state flow change confirmation event handler.
+
+        :param _flow_key:       flow key.
+        :param event_kwargs:    event kwargs with key `'font_size'` containing the font_size in pixels.
+        :return:                True for to confirm change of flow id.
+        """
+        font_size: float = event_kwargs['font_size']
+        self.vpo(f"EnamlMainApp.on_font_size_change to {font_size}")
+        self.change_app_state('font_size', font_size)
+        return True
 
     def open_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
         """ open Popup and set focus to the first widget.
