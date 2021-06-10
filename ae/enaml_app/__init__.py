@@ -88,7 +88,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.1.22'
+__version__ = '0.2.22'
 
 
 register_package_images()   # register base image files of this portion

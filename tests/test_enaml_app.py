@@ -6,6 +6,9 @@ import pytest
 import enaml
 from enaml.qt import QtCore
 
+from de.core import TESTS_FOLDER
+
+
 lib_gl1_mesa_glx_on_gitlab_ci = False
 if lib_gl1_mesa_glx_on_gitlab_ci:
     # import of EnamlMainApp->QtApplication->.. throws:
@@ -380,7 +383,7 @@ class TestHelperMethods:
         sound_file = 'tst_snd_file'
         try:
             os.mkdir(sound_dir)
-            shutil.copy(os.path.join('tests', 'tst.wav'), os.path.join(sound_dir, sound_file + '.wav'))
+            shutil.copy(os.path.join(TESTS_FOLDER, 'tst.wav'), os.path.join(sound_dir, sound_file + '.wav'))
             app = EnamlMainApp()
             assert app.play_sound(sound_file) is None
         finally:
