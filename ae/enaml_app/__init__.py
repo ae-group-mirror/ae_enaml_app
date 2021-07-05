@@ -2,24 +2,24 @@
 enaml application widgets, helper functions and classes
 =======================================================
 
-The enaml module `widgets` is providing widgets for to write themed applications which can switch their font colors and
+the enaml module `widgets` is providing widgets to write themed applications which can switch their font colors and
 backgrounds at run-time between dark and light.
 
-Another set of widgets provided by this namespace portion allows the automatic change of the application flow with
+another set of widgets provided by this namespace portion allows the automatic change of the application flow with
 only few lines of code.
 
-For to convert colors between the enaml and other formats the functions declared in the :mod:`functions` of this package
+to convert colors between the enaml and other formats the functions declared in the :mod:`functions` of this package
 can be used.
 
 
 main application class for GUIApp-conform Enaml app
 ---------------------------------------------------
 
-The classes :class:`FrameworkApp` and :class:`EnamlMainApp` of this ae portion are bundling and adding useful
+the classes :class:`FrameworkApp` and :class:`EnamlMainApp` of this ae portion are bundling and adding useful
 attributes and methods for your application and are extendable by creating a sub class.
 
-The class :class:`EnamlMainApp` is implementing a main app class that is reducing the amount of code needed for
-to create a Python application based on the `enaml framework <https://enaml.readthedocs.io/en/latest/>`_.
+the class :class:`EnamlMainApp` is implementing a main app class that is reducing the amount of code needed to create a
+Python application based on the `enaml framework <https://enaml.readthedocs.io/en/latest/>`_.
 
 :class:`EnamlMainApp` is based on the following classes:
 
@@ -34,18 +34,18 @@ to create a Python application based on the `enaml framework <https://enaml.read
   :ref:`application logging` and :ref:`application debugging`.
 
 
-The main app class :class:`EnamlMainApp` is also encapsulating the enaml app class for the Qt widget set
+the main app class :class:`EnamlMainApp` is also encapsulating the enaml app class for the Qt widget set
 (<enaml.QtApplication>) within the :class:`FrameworkApp` class.
 
-An instance of the Enaml app class can be directly accessed from the main app class instance via the
+an instance of the Enaml app class can be directly accessed from the main app class instance via the
 :attr:`~ae.gui_app.MainAppBase.framework_app` attribute.
 
 
 enaml application events
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-This portion is firing :ref:`application events` additional to the ones provided by :class:`~ae.gui_app.MainAppBase`.
-These framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app_run` in the following order:
+this portion is firing :ref:`application events` additional to the ones provided by :class:`~ae.gui_app.MainAppBase`.
+these framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app_run` in the following order:
 
 * on_app_build (fired on start of the application event loop).
 * on_app_stopped (fired after the main application window got closed)
@@ -88,7 +88,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.2.22'
+__version__ = '0.2.23'
 
 
 register_package_images()   # register base image files of this portion
@@ -183,7 +183,7 @@ class EnamlMainApp(MainAppBase):
         def _event_loop_start():
             """ start event loop and ensure on_app_build application event is firing when event loop is started.
 
-            `on_app_build` is used e.g. for to load the application resources and for to set the initial focus.
+            `on_app_build` is used e.g. to load the application resources and to set the initial focus.
             """
             # QtCore.QTimer().singleShot(0, partial(self.call_method, 'on_app_build'))  # pylint:disable=no-member
             self.call_method('on_app_build')
@@ -277,7 +277,7 @@ class EnamlMainApp(MainAppBase):
 
         :param _flow_key:       flow key.
         :param event_kwargs:    event kwargs with key `'font_size'` containing the font_size in pixels.
-        :return:                True for to confirm change of flow id.
+        :return:                True to confirm change of flow id.
         """
         font_size: float = event_kwargs['font_size']
         self.vpo(f"EnamlMainApp.on_font_size_change to {font_size}")
@@ -288,7 +288,7 @@ class EnamlMainApp(MainAppBase):
         """ open Popup and set focus to the first widget.
 
         :param popup_class:     class of the Popup widget/window.
-        :param popup_kwargs:    args for to instantiate and show/open the popup.
+        :param popup_kwargs:    args to instantiate and show/open the popup.
         :return:                instance of the popup widget.
         """
         if 'parent' not in popup_kwargs:
@@ -349,7 +349,7 @@ class EnamlMainApp(MainAppBase):
         qt_window.resizeEvent = self.win_resize_from_enaml
 
     def win_closed(self, changed: dict):
-        """ callback fired on close of Main window for to save/restore framework_win.geometry on app exit/start.
+        """ callback fired on close of Main window to save/restore framework_win.geometry on app exit/start.
 
         :param changed:    qt/enaml changed event dict.
 
