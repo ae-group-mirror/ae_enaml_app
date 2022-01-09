@@ -1,12 +1,8 @@
 """ test ae.enaml_app portion. """
-# import os
 import pytest
-# import shutil
 
 import enaml
 from enaml.qt import QtCore
-
-from de.core import TESTS_FOLDER
 
 
 lib_gl1_mesa_glx_on_gitlab_ci = False
@@ -208,7 +204,7 @@ class TestCallbacks:
 
     def test_retrieve_app_states(self, restore_app_env):
         app = EnamlMainApp()
-        assert app.retrieve_app_states() == dict()
+        assert app.retrieve_app_states() == {}
 
     def test_init(self, restore_app_env):
         app = EnamlAppTest()
@@ -394,8 +390,7 @@ class TestHelperMethods:
         sound_file = 'tst_snd_file'
         try:
             os.mkdir(sound_dir)
-            with open(os.path.join(sound_dir, sound_file + '.mp3'), 'w') as fp:
-                fp.write('invalid sound file content')
+            write_file(os.path.join(sound_dir, sound_file + '.mp3'), 'invalid sound file content')
             app = EnamlMainApp()
             assert app.play_sound(sound_file) is None
         finally:

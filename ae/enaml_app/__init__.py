@@ -16,7 +16,7 @@ main application class for GUIApp-conform Enaml app
 ---------------------------------------------------
 
 the classes :class:`FrameworkApp` and :class:`EnamlMainApp` of this ae portion are bundling and adding useful
-attributes and methods for your application and are extendable by creating a sub class.
+attributes and methods for your application and are extendable by creating a subclass.
 
 the class :class:`EnamlMainApp` is implementing a main app class that is reducing the amount of code needed to create a
 Python application based on the `enaml framework <https://enaml.readthedocs.io/en/latest/>`_.
@@ -66,6 +66,7 @@ from enaml.image import Image                                                   
 from enaml.widgets.widget import Widget                                                     # type: ignore
 # from enaml.widgets.popup_view import PopupView as PopupsRegister
 
+from ae.base import read_file                                                               # type: ignore
 from ae.files import CachedFile                                                             # type: ignore
 
 # forward import most important flow methods for final app/project (id_of_flow, flow_action, flow_key not used here)
@@ -88,7 +89,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.2.23'
+__version__ = '0.3.23'
 
 
 register_package_images()   # register base image files of this portion
@@ -114,7 +115,7 @@ COMMAND_KEYS = {
 def convert_key_event_to_code(event) -> Tuple[str, str]:
     """ converts the Qt key-press/-release event into a modifiers and key code string. """
     mod_flag = int(event.modifiers())
-    mod_parts = list()
+    mod_parts = []
     if mod_flag & QtCore.Qt.AltModifier:
         mod_parts.append('Alt')
     if mod_flag & QtCore.Qt.ControlModifier:
@@ -236,7 +237,7 @@ class EnamlMainApp(MainAppBase):
         modifiers, key = convert_key_event_to_code(event)
         self.dpo(f"EnamlMainApp.key_press_from_enaml '{modifiers}_{key}'")
         if not self.key_press_from_framework(modifiers, key):
-            self._original_key_press_handler(event)      # type: ignore
+            self._original_key_press_handler(event)
 
     def key_release_from_enaml(self, event):
         """ convert/normalize enaml/Qt key release/up event and pass it to MainAppBase key release dispatcher. """
@@ -248,8 +249,7 @@ class EnamlMainApp(MainAppBase):
         """ overwrite un-cached image file register to use cached image files instead. """
         def load_icon(icon_file: CachedFile) -> Icon:
             """ load image file as icon object into file cache object. """
-            with open(icon_file.path, 'rb') as open_fp:
-                data = open_fp.read()
+            data = read_file(icon_file.path, extra_mode='b')
             img = Image(data=data)
             ico = IconImage(image=img)
             return Icon(images=[ico])
@@ -307,8 +307,8 @@ class EnamlMainApp(MainAppBase):
         if file:
             try:
                 # pylint:disable=no-name-in-module,import-outside-toplevel
-                from PyQt5.QtMultimedia import QSoundEffect     # type: ignore
-                from PyQt5.QtCore import QUrl                   # type: ignore
+                from PyQt5.QtMultimedia import QSoundEffect
+                from PyQt5.QtCore import QUrl
                 # pylint:enable=no-name-in-module,import-outside-toplevel
 
                 sound_obj = QSoundEffect()
