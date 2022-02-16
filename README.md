@@ -1,75 +1,13 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae V0.2.85 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev_tpl_namespace_root V0.3.6 -->
-# enaml_app 0.3.23
+# ae_enaml_app package 0.3.24
 
-[![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/develop?logo=python)](
-    https://gitlab.com/ae-group/ae_enaml_app)
-[![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/release0.2.23?logo=python)](
-    https://gitlab.com/ae-group/ae_enaml_app/-/tree/release0.2.23)
-[![PyPIVersions](https://img.shields.io/pypi/v/ae_enaml_app)](
-    https://pypi.org/project/ae-enaml-app/#history)
+ae_enaml_app is a Python multi-platform package project based on the [__Kivy__ Framework](https://kivy.org) 
+and some portions of the [__ae__ namespace(Application Environment)](https://ae.readthedocs.io "ae on rtd").
 
->ae namespace package portion enaml_app: enaml application widgets, helper functions and classes.
+the source code is available at [Gitlab](https://gitlab.com/ae-group/ae_enaml_app) maintained by the user group ae-group.
 
-[![Coverage](https://ae-group.gitlab.io/ae_enaml_app/coverage.svg)](
-    https://ae-group.gitlab.io/ae_enaml_app/coverage/index.html)
-[![MyPyPrecision](https://ae-group.gitlab.io/ae_enaml_app/mypy.svg)](
-    https://ae-group.gitlab.io/ae_enaml_app/lineprecision.txt)
-[![PyLintScore](https://ae-group.gitlab.io/ae_enaml_app/pylint.svg)](
-    https://ae-group.gitlab.io/ae_enaml_app/pylint.log)
+additional credits to:
 
-[![PyPIImplementation](https://img.shields.io/pypi/implementation/ae_enaml_app)](
-    https://gitlab.com/ae-group/ae_enaml_app/)
-[![PyPIPyVersions](https://img.shields.io/pypi/pyversions/ae_enaml_app)](
-    https://gitlab.com/ae-group/ae_enaml_app/)
-[![PyPIWheel](https://img.shields.io/pypi/wheel/ae_enaml_app)](
-    https://gitlab.com/ae-group/ae_enaml_app/)
-[![PyPIFormat](https://img.shields.io/pypi/format/ae_enaml_app)](
-    https://pypi.org/project/ae-enaml-app/)
-[![PyPILicense](https://img.shields.io/pypi/l/ae_enaml_app)](
-    https://gitlab.com/ae-group/ae_enaml_app/-/blob/develop/LICENSE.md)
-[![PyPIStatus](https://img.shields.io/pypi/status/ae_enaml_app)](
-    https://libraries.io/pypi/ae-enaml-app)
-[![PyPIDownloads](https://img.shields.io/pypi/dm/ae_enaml_app)](
-    https://pypi.org/project/ae-enaml-app/#files)
-
-
-## installation
-
-
-execute the following command to install the
-ae.enaml_app package
-in the currently active virtual environment:
- 
-```shell script
-pip install ae-enaml-app
-```
-
-if you want to contribute to this portion then first fork
-[the ae_enaml_app repository at GitLab](
-https://gitlab.com/ae-group/ae_enaml_app "ae.enaml_app code repository").
-after that pull it to your machine and finally execute the
-following command in the root folder of this repository
-(ae_enaml_app):
-
-```shell script
-pip install -e .[dev]
-```
-
-the last command will install this package portion, along with the tools you need
-to develop and run tests or to extend the portion documentation. to contribute only to the unit tests or to the
-documentation of this portion, replace the setup extras key `dev` in the above command with `tests` or `docs`
-respectively.
-
-more detailed explanations on how to contribute to this project
-[are available here](
-https://gitlab.com/ae-group/ae_enaml_app/-/blob/develop/CONTRIBUTING.rst)
-
-
-## namespace portion documentation
-
-information on the features and usage of this portion are available at
-[ReadTheDocs](
-https://ae.readthedocs.io/en/latest/_autosummary/ae.enaml_app.html#module-ae.enaml_app
-"ae_enaml_app documentation").
+* [__Erokia__](https://freesound.org/people/Erokia/) and 
+  [__plasterbrain__](https://freesound.org/people/plasterbrain/) at
+  [freesound.org](https://freesound.org) for the sounds.
+* [__iconmonstr__](https://iconmonstr.com/interface/) for the icon images.
