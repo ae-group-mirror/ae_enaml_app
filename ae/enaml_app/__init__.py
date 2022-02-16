@@ -53,7 +53,7 @@ these framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app
 """
 from typing import Any, Callable, Dict, Optional, Tuple, Type, Union
 
-import atom.api                                                                             # type: ignore
+import atom.api
 
 import enaml                                                                                # type: ignore
 # from enaml.application import Application
@@ -89,7 +89,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.3.23'
+__version__ = '0.3.24'
 
 
 register_package_images()   # register base image files of this portion
@@ -139,16 +139,16 @@ class FrameworkApp(QtApplication):
     app_state_sound_volume = atom.api.Float()
     app_state_win_rectangle = atom.api.Tuple()
 
-    app_state_flow_id_ink = atom.api.Tuple()
-    app_state_flow_path_ink = atom.api.Tuple()
-    app_state_selected_item_ink = atom.api.Tuple()
-    app_state_unselected_item_ink = atom.api.Tuple()
+    app_state_flow_id_ink = atom.api.List()
+    app_state_flow_path_ink = atom.api.List()
+    app_state_selected_item_ink = atom.api.List()
+    app_state_unselected_item_ink = atom.api.List()
 
     # shortcut attributes (indirectly saved as app states)
     landscape = atom.api.Bool()                             #: saved via win_rectangle app state
     max_font_size = atom.api.Float(default=MAX_FONT_SIZE)   #: maximum font size in pixels bound to window size
     min_font_size = atom.api.Float(default=MIN_FONT_SIZE)   #: minimum - " -
-    mixed_back_ink = atom.api.Tuple()                       #: mixed color - used for user pref dropdown opening button
+    mixed_back_ink = atom.api.List()                        #: mixed color - used for user pref dropdown opening button
 
 
 class EnamlMainApp(MainAppBase):
