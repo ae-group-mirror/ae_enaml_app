@@ -89,7 +89,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.3.25'
+__version__ = '0.3.26'
 
 
 register_package_images()   # register base image files of this portion
@@ -291,8 +291,8 @@ class EnamlMainApp(MainAppBase):
         :param popup_kwargs:    args to instantiate and show/open the popup.
         :return:                instance of the popup widget.
         """
-        if 'parent' not in popup_kwargs:
-            popup_kwargs['parent'] = self.framework_win
+        if 'opener' not in popup_kwargs:
+            popup_kwargs['opener'] = self.framework_win
 
         popup_instance = super().open_popup(popup_class, **popup_kwargs)
 
