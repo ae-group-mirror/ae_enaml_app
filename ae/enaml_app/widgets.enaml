@@ -63,7 +63,7 @@ enamldef FlowButton(ThemeButton):
         icon_name: image name of the icon, if not declared then the tap_flow_id will be used as image name.
     """
     attr tap_flow_id: str = ""
-    attr tap_kwargs: dict = dict(popup_kwargs=dict(parent=self))
+    attr tap_kwargs: dict = dict(popup_kwargs=dict(opener=self))
     attr icon_name: str = ""
     icon << main_app.cached_icon(self.icon_name or flow_key_split(self.tap_flow_id)[0], \
                                  app.app_state_font_size, app.app_state_light_theme)
@@ -111,7 +111,7 @@ enamldef UserPreferencesPopup(FlowPopup): user_pref_popup:
             text = 'unselected_item_ink'
         FlowButton:
             tap_flow_id = id_of_flow('edit', 'font_size')
-            tap_kwargs = dict(popup_kwargs=dict(parent_popup_to_close=user_pref_popup, parent=self))
+            tap_kwargs = dict(popup_kwargs=dict(parent_popup_to_close=user_pref_popup, opener=self))
         Slider: sound_volume:
             minimum_size << (600, app.app_state_font_size)
             minimum = 0

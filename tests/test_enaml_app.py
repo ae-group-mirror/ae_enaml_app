@@ -1,7 +1,7 @@
 """ test ae.enaml_app portion. """
 import pytest
-
 import enaml
+
 from enaml.qt import QtCore
 
 
@@ -183,9 +183,6 @@ class EnamlAppTest(EnamlMainApp):
 def test_main_app_class_abstracts():
     assert hasattr(MainAppBase, 'init_app')
 '''
-
-SKIP_EXPRESSION = "'CI_PROJECT_ID' in os.environ"
-skip_gitlab_ci = pytest.mark.skipif(SKIP_EXPRESSION, reason="headless gitlab CI python 3.6 image lacks window system")
 
 
 '''
@@ -551,7 +548,7 @@ class TestEvents:
         assert popup.kwargs['test_attr'] is True
 
         # noinspection PyTypeChecker
-        app.open_popup(PopUp, parent=popup, test_attr=True)
+        app.open_popup(PopUp, opener=popup, test_attr=True)
         assert passed_pa == popup
 
         assert hasattr(popup, 'close')
