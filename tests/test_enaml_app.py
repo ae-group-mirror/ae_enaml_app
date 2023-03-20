@@ -116,7 +116,6 @@ class EnamlAppTest(EnamlMainApp):
     on_pause_called = False
     on_resume_called = False
     on_run_called = False
-    on_start_called = False
     on_stop_called = False
 
     on_flow_id_called = False
@@ -132,16 +131,11 @@ class EnamlAppTest(EnamlMainApp):
         self.app_title = "EnamlAppTest Stub"
         return super().init_app(framework_app_class=framework_app_class)
 
-    def run_app(self):
-        """ called by test routine """
-        self.on_run_called = True
-        return super().run_app()
-
     # events
 
-    def on_app_start(self):
+    def on_app_run(self):
         """ called from EnamlMainApp """
-        self.on_start_called = True
+        self.on_run_called = True
 
     def on_app_build(self):
         """ called from EnamlMainApp """
@@ -232,11 +226,11 @@ class TestCallbacks:
 
     def test_start(self, restore_app_env):
         app = EnamlAppTest()
-        assert not app.on_start_called
+        assert not app.on_run_called
         # deferred_call(app.framework_app.stop)
         timed_call(600, app.framework_app.stop)
         app.run_app()
-        assert app.on_start_called
+        assert app.on_run_called
 
     def test_on_resume(self, restore_app_env):
         app = EnamlAppTest()
