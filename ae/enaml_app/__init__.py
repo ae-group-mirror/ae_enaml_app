@@ -89,7 +89,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.3.26'
+__version__ = '0.3.27'
 
 
 register_package_images()   # register base image files of this portion
@@ -257,9 +257,9 @@ class EnamlMainApp(MainAppBase):
         super().load_images()   # load from img file paths all files into :class:`~ae.files.RegisteredFile` instances
         self.image_files.reclassify(object_loader=load_icon)    # remap into :class:`~ae.files.CachedFile` instances
 
-    def on_app_start(self):
-        """ start app event handler. """
-        super().on_app_start()      # call on_app_start from lisz_app_data
+    def on_app_run(self):
+        """ run/start app event handler. """
+        super().on_app_run()
         self.framework_win.initial_position = self.win_rectangle[:2]
         self.framework_win.initial_size = self.win_rectangle[2:]
         self.framework_win.show()

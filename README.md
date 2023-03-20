@@ -1,6 +1,6 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.90 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.12 -->
-# enaml_app 0.3.26
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.92 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.13 -->
+# enaml_app 0.3.27
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/develop?logo=python)](
     https://gitlab.com/ae-group/ae_enaml_app)
