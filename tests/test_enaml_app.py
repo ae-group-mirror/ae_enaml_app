@@ -380,8 +380,7 @@ class TestHelperMethods:
         sound_dir = 'snd'
         sound_file = 'tst_snd_file'
         try:
-            os.mkdir(sound_dir)
-            write_file(os.path.join(sound_dir, sound_file + '.mp3'), 'invalid sound file content')
+            write_file(os.path.join(sound_dir, sound_file + '.mp3'), 'invalid sound file content', make_dirs=True)
             app = EnamlMainApp()
             assert app.play_sound(sound_file) is None
         finally:
