@@ -23,7 +23,7 @@ Python application based on the `enaml framework <https://enaml.readthedocs.io/e
 
 :class:`EnamlMainApp` is based on the following classes:
 
-* the abstract base class :class:`~ae.gui_app.MainAppBase`
+* the abstract base class :class:`~ae.gui.app.MainAppBase`
   which is providing :ref:`application status`
   (including :ref:`app-state-variables` and :ref:`app-state-constants`),
   :ref:`application flow` and :ref:`application events`.
@@ -38,14 +38,14 @@ the main app class :class:`EnamlMainApp` is also encapsulating the enaml app cla
 (<enaml.QtApplication>) within the :class:`FrameworkApp` class.
 
 an instance of the Enaml app class can be directly accessed from the main app class instance via the
-:attr:`~ae.gui_app.MainAppBase.framework_app` attribute.
+:attr:`~ae.gui.app.MainAppBase.framework_app` attribute.
 
 
 enaml application events
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-this portion is firing :ref:`application events` additional to the ones provided by :class:`~ae.gui_app.MainAppBase`.
-these framework app events get fired after :meth:`~ae.gui_app.MainAppBase.on_app_run` in the following order:
+this portion is firing :ref:`application events` additional to the ones provided by :class:`~ae.gui.app.MainAppBase`.
+these framework app events get fired after :meth:`~ae.gui.app.MainAppBase.on_app_run` in the following order:
 
 * on_app_build (fired on start of the application event loop).
 * on_app_stopped (fired after the main application window got closed)
@@ -69,12 +69,10 @@ from enaml.widgets.widget import Widget                                         
 from ae.base import read_file                                                               # type: ignore
 from ae.files import CachedFile                                                             # type: ignore
 
-# forward import most important flow methods for final app/project (id_of_flow, flow_action, flow_key not used here)
-# noinspection PyUnresolvedReferences
-from ae.gui_app import (                                                                    # type: ignore # noqa: F401
+from ae.gui.utils import (                                                                  # type: ignore
     MAX_FONT_SIZE, MIN_FONT_SIZE,
-    id_of_flow, flow_action, flow_key, register_package_images, replace_flow_action,
-    MainAppBase)
+    register_package_images)
+from ae.gui.app import MainAppBase                                                          # type: ignore
 
 from .functions import ae_rgba                                                              # noqa: F401
 
@@ -89,7 +87,7 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.3.28'
+__version__ = '0.3.29'
 
 
 register_package_images()   # register base image files of this portion
@@ -139,10 +137,22 @@ class FrameworkApp(QtApplication):
     app_state_sound_volume = atom.api.Float()
     app_state_win_rectangle = atom.api.Tuple()
 
+    app_state_cancel_ink = atom.api.List()
+    app_state_confirm_ink = atom.api.List()
+    app_state_create_ink = atom.api.List()
+    app_state_delete_ink = atom.api.List()
+    app_state_error_ink = atom.api.List()
     app_state_flow_id_ink = atom.api.List()
     app_state_flow_path_ink = atom.api.List()
-    app_state_selected_item_ink = atom.api.List()
-    app_state_unselected_item_ink = atom.api.List()
+    app_state_help_ink = atom.api.List()
+    app_state_info_ink = atom.api.List()
+    app_state_read_ink = atom.api.List()
+    app_state_selected_ink = atom.api.List()
+    app_state_unselected_ink = atom.api.List()
+    app_state_update_ink = atom.api.List()
+    app_state_warn_ink = atom.api.List()
+
+    app_state_theme_names = atom.api.List()
 
     # shortcut attributes (indirectly saved as app states)
     landscape = atom.api.Bool()                             #: saved via win_rectangle app state
@@ -226,10 +236,10 @@ class EnamlMainApp(MainAppBase):
             return f"focused_widget:no proxy; framework_win={window}"
         widget = proxy.widget.focusWidget()
         if not widget:
-            return f"focused_widget:no focus widget; proxy={proxy}"
+            return f"focused_widget:no focus widget; {proxy=}"
         tip = widget.toolTip()
         if not tip:
-            return f"focused_widget:empty toolTip; widget={widget}"
+            return f"focused_widget:empty toolTip; {widget=}"
         return tip
 
     def key_press_from_enaml(self, event):

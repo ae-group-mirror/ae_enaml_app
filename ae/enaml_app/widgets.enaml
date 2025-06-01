@@ -8,7 +8,7 @@ from enaml.widgets.api import ColorDialog, Container, Field, MainWindow, PushBut
 from enaml.widgets.popup_view import PopupView
 
 from ae.base import NAME_PARTS_SEP
-from ae.gui_app import (
+from ae.gui.utils import (                                                                          # type: ignore
     MIN_FONT_SIZE, MAX_FONT_SIZE,
     THEME_DARK_BACKGROUND_COLOR, THEME_DARK_FONT_COLOR, THEME_LIGHT_BACKGROUND_COLOR, THEME_LIGHT_FONT_COLOR,
     FLOW_KEY_SEP,
@@ -74,7 +74,7 @@ enamldef FlowButton(ThemeButton):
 
 enamldef FlowPopup(ThemePopup):
     """ flow popup """
-    attr close_kwargs: dict = dict(flow_id=id_of_flow('', '')) \
+    attr close_kwargs: dict = dict(flow_id=id_of_flow('')) \
         if main_app.flow_path_action(path_index=-2) in ('', 'enter') else {}
     closed :: main_app.change_flow(id_of_flow('close', 'flow_popup'), **self.close_kwargs)
 
@@ -106,9 +106,9 @@ enamldef UserPreferencesPopup(FlowPopup): user_pref_popup:
         ChangeColorButton:
             text = 'flow_path_ink'
         ChangeColorButton:
-            text = 'selected_item_ink'
+            text = 'selected_ink'
         ChangeColorButton:
-            text = 'unselected_item_ink'
+            text = 'unselected_ink'
         FlowButton:
             tap_flow_id = id_of_flow('edit', 'font_size')
             tap_kwargs = dict(popup_kwargs=dict(parent_popup_to_close=user_pref_popup, opener=self))
