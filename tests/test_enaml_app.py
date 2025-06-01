@@ -52,7 +52,8 @@ getting the following missing libGL error on gitlab CI, so finally skipping all 
 
 
 # from enaml.application import deferred_call, timed_call
-from ae.gui_app import APP_STATE_SECTION_NAME, MainAppBase  # , id_of_flow, flow_key, replace_flow_action
+from ae.gui.utils import APP_STATE_SECTION_NAME  # , id_of_flow, flow_key, replace_flow_action
+from ae.gui.app import MainAppBase
 
 from ae.enaml_app import (
     # MAIN_ENAML_FILE_NAME, LOVE_VIBRATE_PATTERN, ERROR_VIBRATE_PATTERN, CRITICAL_VIBRATE_PATTERN,
@@ -422,7 +423,7 @@ class TestFlow:
         app.change_flow(flow1)
         assert len(app.flow_path) == 1
         assert app.flow_path[0] == flow1
-        assert app.flow_id == id_of_flow('', '')
+        assert app.flow_id == id_of_flow('')
 
         flow2 = id_of_flow('leave', 'first_flow', 'tst_key')
         app.change_flow(flow2)
