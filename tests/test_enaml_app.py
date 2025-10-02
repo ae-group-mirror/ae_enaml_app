@@ -261,12 +261,12 @@ class TestCallbacks:
 class TestAppState:
     def test_retrieve_app_states(self, ini_file, restore_app_env):
         app = EnamlMainApp(additional_cfg_files=(ini_file,))
-        assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
+        assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
         assert app.retrieve_app_states() == TST_DICT
 
     def test_load_app_states(self, ini_file, restore_app_env):
         app = EnamlMainApp(additional_cfg_files=(ini_file,))
-        assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
+        assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
 
         app.load_app_states()
         assert getattr(app, TST_VAR) == TST_VAL
@@ -286,7 +286,7 @@ class TestAppState:
     def test_change_app_state(self, ini_file, restore_app_env):
         app = EnamlMainApp(additional_cfg_files=(ini_file,))
         assert app.save_app_states() == ""
-        assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
+        assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
         fas = app.retrieve_app_states()
         assert all(k in fas and v == fas[k] for k, v in TST_DICT.items())
 
@@ -300,16 +300,16 @@ class TestAppState:
         fas = app.retrieve_app_states()
         assert all(k in fas and v == fas[k] for k, v in chg_dict.items())
 
-        assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
+        assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
         assert app.save_app_states() == ""
-        assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == chg_val
+        assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == chg_val
 
     def test_save_app_states(self, ini_file, restore_app_env):
         global TST_DICT
         app = EnamlMainApp(additional_cfg_files=(ini_file,))
         old_dict = TST_DICT.copy()
         try:
-            assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
+            assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == TST_VAL
             fas = app.retrieve_app_states()
             assert all(k in fas and v == fas[k] for k, v in TST_DICT.items())
 
@@ -317,7 +317,7 @@ class TestAppState:
             TST_DICT = {TST_VAR: chg_val}
             setattr(app, TST_VAR, chg_val)
             assert app.save_app_states() == ""
-            assert app.get_var(TST_VAR, section=APP_STATE_SECTION_NAME) == chg_val
+            assert app.get_variable(TST_VAR, section=APP_STATE_SECTION_NAME) == chg_val
             fas = app.retrieve_app_states()
             assert all(k in fas and v == fas[k] for k, v in TST_DICT.items())
         finally:

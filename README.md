@@ -1,16 +1,16 @@
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae V0.3.95 -->
-<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.tpl_namespace_root V0.3.14 -->
-# enaml_app 0.3.29
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project ae.ae v0.3.97 -->
+<!-- THIS FILE IS EXCLUSIVELY MAINTAINED by the project aedev.namespace_root_tpls v0.3.19 -->
+# enaml_app 0.3.30
 
 [![GitLab develop](https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/develop?logo=python)](
     https://gitlab.com/ae-group/ae_enaml_app)
 [![LatestPyPIrelease](
-    https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/release0.3.28?logo=python)](
-    https://gitlab.com/ae-group/ae_enaml_app/-/tree/release0.3.28)
+    https://img.shields.io/gitlab/pipeline/ae-group/ae_enaml_app/release0.3.30?logo=python)](
+    https://gitlab.com/ae-group/ae_enaml_app/-/tree/release0.3.30)
 [![PyPIVersions](https://img.shields.io/pypi/v/ae_enaml_app)](
     https://pypi.org/project/ae-enaml-app/#history)
 
->ae_enaml_app package 0.3.29.
+>ae namespace package portion enaml_app: enaml application widgets, helper functions and classes.
 
 [![Coverage](https://ae-group.gitlab.io/ae_enaml_app/coverage.svg)](
     https://ae-group.gitlab.io/ae_enaml_app/coverage/index.html)
