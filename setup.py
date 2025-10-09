@@ -102,7 +102,7 @@ setup_kwargs = {
     'name': 'ae_enaml_app',
     'package_data': {       '': [       'img/edit_font_size.png', 'img/open_user_preferences.png', 'img/light_1/edit_font_size.png',
                     'img/light_1/open_user_preferences.png']},
-    'packages': ['ae.enaml_app', 'ae.enaml_app.__enamlcache__', 'ae.enaml_app.img', 'ae.enaml_app.img.light_1'],
+    'packages': ['ae.enaml_app', 'ae.enaml_app.img', 'ae.enaml_app.img.light_1'],
     'project_urls': {       'Bug Tracker': 'https://gitlab.com/ae-group/ae_enaml_app/-/issues',
         'Documentation': 'https://ae.readthedocs.io/en/latest/_autosummary/ae.enaml_app.html',
         'Repository': 'https://gitlab.com/ae-group/ae_enaml_app',
