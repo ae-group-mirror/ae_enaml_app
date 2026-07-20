@@ -51,7 +51,8 @@ these framework app events get fired after :meth:`~ae.gui.app.MainAppBase.on_app
 * on_app_stopped (fired after the main application window got closed)
 
 """
-from typing import Any, Callable, Dict, Optional, Tuple, Type, Union
+from collections.abc import Callable
+from typing import Any
 
 import atom.api
 
@@ -66,12 +67,9 @@ from enaml.image import Image                                                   
 from enaml.widgets.widget import Widget                                                     # type: ignore
 # from enaml.widgets.popup_view import PopupView as PopupsRegister
 
-from ae.base import read_file                                                               # type: ignore
+from ae.base import read_bin_file                                                           # type: ignore
 from ae.files import CachedFile                                                             # type: ignore
-
-from ae.gui.utils import (                                                                  # type: ignore
-    MAX_FONT_SIZE, MIN_FONT_SIZE,
-    register_package_images)
+from ae.gui.utils import MAX_FONT_SIZE, MIN_FONT_SIZE, register_package_images              # type: ignore
 from ae.gui.app import MainAppBase                                                          # type: ignore
 
 from .functions import ae_rgba                                                              # noqa: F401
@@ -87,40 +85,41 @@ from .functions import ae_rgba                                                  
 #         UserPreferencesPopup)
 
 
-__version__ = '0.3.30'
+__version__ = '0.3.31'
 
 
 register_package_images()   # register base image files of this portion
 
+# noinspection SpellCheckingInspection
 COMMAND_KEYS = {
-    QtCore.Qt.Key_Escape:       'escape',
-    QtCore.Qt.Key_Tab:          'tab',
-    QtCore.Qt.Key_Backspace:    'backspace',
-    QtCore.Qt.Key_Delete:       'del',
-    QtCore.Qt.Key_Enter:        'enter',
-    QtCore.Qt.Key_Return:       'enter',
-    QtCore.Qt.Key_Up:           'up',
-    QtCore.Qt.Key_Down:         'down',
-    QtCore.Qt.Key_Right:        'right',
-    QtCore.Qt.Key_Left:         'left',
-    QtCore.Qt.Key_Home:         'home',
-    QtCore.Qt.Key_End:          'end',
-    QtCore.Qt.Key_PageUp:       'pgup',
-    QtCore.Qt.Key_PageDown:     'pgdown',
+    QtCore.Qt.Key.Key_Escape:       'escape',
+    QtCore.Qt.Key.Key_Tab:          'tab',
+    QtCore.Qt.Key.Key_Backspace:    'backspace',
+    QtCore.Qt.Key.Key_Delete:       'del',
+    QtCore.Qt.Key.Key_Enter:        'enter',
+    QtCore.Qt.Key.Key_Return:       'enter',
+    QtCore.Qt.Key.Key_Up:           'up',
+    QtCore.Qt.Key.Key_Down:         'down',
+    QtCore.Qt.Key.Key_Right:        'right',
+    QtCore.Qt.Key.Key_Left:         'left',
+    QtCore.Qt.Key.Key_Home:         'home',
+    QtCore.Qt.Key.Key_End:          'end',
+    QtCore.Qt.Key.Key_PageUp:       'pgup',
+    QtCore.Qt.Key.Key_PageDown:     'pgdown',
 }
 
 
-def convert_key_event_to_code(event) -> Tuple[str, str]:
+def convert_key_event_to_code(event) -> tuple[str, str]:
     """ converts the Qt key-press/-release event into a modifiers and key code string. """
     mod_flag = int(event.modifiers())
     mod_parts = []
-    if mod_flag & QtCore.Qt.AltModifier:
+    if mod_flag & QtCore.Qt.KeyboardModifier.AltModifier:
         mod_parts.append('Alt')
-    if mod_flag & QtCore.Qt.ControlModifier:
+    if mod_flag & QtCore.Qt.KeyboardModifier.ControlModifier:
         mod_parts.append('Ctrl')
-    if mod_flag & QtCore.Qt.MetaModifier:
+    if mod_flag & QtCore.Qt.KeyboardModifier.MetaModifier:
         mod_parts.append('Meta')
-    if mod_flag & QtCore.Qt.ShiftModifier:
+    if mod_flag & QtCore.Qt.KeyboardModifier.ShiftModifier:
         mod_parts.append('Shift')
     modifiers = "".join(mod_parts)
 
@@ -163,14 +162,23 @@ class FrameworkApp(QtApplication):
 
 class EnamlMainApp(MainAppBase):
     """ enaml application main base class """
-    _original_key_press_handler: Optional[Callable] = None
-    _original_key_release_handler: Optional[Callable] = None
-    _original_win_resize_handler: Optional[Callable] = None
+    _original_key_press_handler: Callable | None = None
+    _original_key_release_handler: Callable | None = None
+    _original_win_resize_handler: Callable | None = None
 
     # implementation of abstract method
 
-    def init_app(self, framework_app_class: Type[FrameworkApp] = FrameworkApp
-                 ) -> Tuple[Optional[Callable], Optional[Callable]]:
+    def call_method_repeatedly(self, interval: float, callback: Callable | str, *args, **kwargs) -> Any:
+        raise NotImplementedError("not needed by enaml_app")
+
+    def ensure_top_most_z_index(self, widget: Any):
+        raise NotImplementedError("not needed by enaml_app")
+
+    def help_activation_toggle(self):
+        raise NotImplementedError("not needed by enaml_app")
+
+    def init_app(self, framework_app_class: type[FrameworkApp] = FrameworkApp
+                 ) -> tuple[Callable | None, Callable | None]:
         """ initialize framework app instance and root window/layout, return GUI event loop start/stop methods. """
 
         # tried to fix pytest problem: re-use Application._instance instead of resetting it:
@@ -204,14 +212,15 @@ class EnamlMainApp(MainAppBase):
 
     # overwritten and helper methods
 
-    def cached_icon(self, icon_name: str, size: float, light: bool) -> Optional[Icon]:
+    def cached_icon(self, icon_name: str, size: float, light: bool) -> Icon | None:
         """ get cached image/icon object. """
-        cached: Optional[CachedFile] = self.find_image(icon_name, height=size, light_theme=light)
-        if cached:
+        # noinspection PyTypeChecker
+        cached: CachedFile | None = self.find_image(icon_name, height=size, light_theme=light)
+        if isinstance(cached, CachedFile):
             return cached.loaded_object
         return None
 
-    def call_method_delayed(self, _delay: float, callback: Union[Callable, str], *args, **kwargs) -> Any:
+    def call_method_delayed(self, delay: float, callback: Callable | str, *args, **kwargs) -> Any:
         """ delay not implemented - for now redirect to direct call. """
         return self.call_method(callback, *args, **kwargs)
 
@@ -220,6 +229,7 @@ class EnamlMainApp(MainAppBase):
 
         :param widget:      widget/window that will receive the focus.
         """
+        # noinspection PyStringConversionWithoutDunderMethod
         self.dpo(f"EnamlMainApp.focus_widget change focus from {self.focused_widget()} to {widget}")
         widget.set_focus()
 
@@ -256,15 +266,16 @@ class EnamlMainApp(MainAppBase):
         self.call_method('on_key_release', key)
 
     def load_images(self):
-        """ overwrite un-cached image file register to use cached image files instead. """
+        """ overwrite un-cached image files register to use cached image files instead. """
         def load_icon(icon_file: CachedFile) -> Icon:
             """ load image file as icon object into file cache object. """
-            data = read_file(icon_file.path, extra_mode='b')
+            data = read_bin_file(icon_file.path)
             img = Image(data=data)
             ico = IconImage(image=img)
             return Icon(images=[ico])
 
         super().load_images()   # load from img file paths all files into :class:`~ae.files.RegisteredFile` instances
+        # noinspection PyUnresolvedReferences
         self.image_files.reclassify(object_loader=load_icon)    # remap into :class:`~ae.files.CachedFile` instances
 
     def on_app_run(self):
@@ -279,10 +290,12 @@ class EnamlMainApp(MainAppBase):
         liw = self.widget_by_flow_id(self.flow_id)
         self.dpo(f"EnamlMainApp.on_flow_widget_focused() '{self.flow_id}'"
                  f" {liw} hasFocus={liw.has_focus() if hasattr(liw, 'has_focus') else ''}")
+        # noinspection PyUnresolvedReferences
         if liw and not liw.has_focus():
+            # noinspection PyTypeChecker
             self.focus_widget(liw)
 
-    def on_font_size_change(self, _flow_key: str, event_kwargs: Dict[str, Any]) -> bool:
+    def on_font_size_change(self, _flow_key: str, event_kwargs: dict[str, Any]) -> bool:
         """ font size app state flow change confirmation event handler.
 
         :param _flow_key:       flow key.
@@ -294,7 +307,7 @@ class EnamlMainApp(MainAppBase):
         self.change_app_state('font_size', font_size)
         return True
 
-    def open_popup(self, popup_class: Type, **popup_kwargs) -> Widget:
+    def open_popup(self, popup_class: type, **popup_kwargs) -> Widget:
         """ open Popup and set focus to the first widget.
 
         :param popup_class:     class of the Popup widget/window.

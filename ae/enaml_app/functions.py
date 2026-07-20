@@ -1,9 +1,8 @@
 """ enaml application helper functions. """
-from typing import Tuple
 from enaml.colorext import Color    # type: ignore # pylint:disable=no-name-in-module
 
 
-def ae_rgba(color: Color) -> Tuple[float, float, float, float]:
+def ae_rgba(color: Color) -> tuple[float, float, float, float]:
     """ convert enaml Color instance into ae color format.
 
     :param color:   enaml Color instance.
