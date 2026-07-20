@@ -2,5 +2,6 @@ atom
 enaml
 pyqt5
 qtpy
+ae_base
 ae_files
 ae_gui
